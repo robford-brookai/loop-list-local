@@ -10,6 +10,7 @@
     "loops:import": "node bin/import-bootstrap.mjs",
     "loops:export": "node bin/export-catalog.mjs",
     "loops:restore": "node bin/restore-catalog.mjs",
+    "shell": "python3 -m http.server 4173 --directory ../site",
     "test": "node --test"
   },
   "devDependencies": {
