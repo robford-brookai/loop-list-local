@@ -1,0 +1,66 @@
+{
+  "name": "loop-library-forms",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-17",
+  "workers_dev": true,
+  "ratelimits": [
+    {
+      "name": "TURNSTILE_RATE_LIMITER",
+      "namespace_id": "31573134555896",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "FORM_GUARD",
+        "class_name": "FormGuard"
+      },
+      {
+        "name": "LOOP_CATALOG",
+        "class_name": "LoopCatalog"
+      },
+      {
+        "name": "VOTE_STORE",
+        "class_name": "VoteStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["FormGuard"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["LoopCatalog"]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": ["VoteStore"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "http://localhost:8787,http://127.0.0.1:8787,http://localhost:4173,http://127.0.0.1:4173",
+    "ALLOWED_ORIGIN_SUFFIXES": "",
+    // Regenerated for the local seed bundle by `scripts/seed-from-live.mjs` +
+    // `loops:import --print-digest`. See README "Seed and activate locally".
+    "BOOTSTRAP_CATALOG_DIGEST": "45d21adc2dc9aeadfa95d64c91889c3c4d57e282dca074d186b094e1b1c0367f",
+    "BOOTSTRAP_LOOP_COUNT": "85",
+    // Local static shell served by `python3 -m http.server 4173 --directory site`.
+    "PUBLIC_ORIGIN_URL": "http://localhost:4173/",
+    "PUBLIC_SHELL_URL": "http://localhost:4173/index.html",
+    // localhost is treated as the canonical host so the homepage renders and
+    // shell assets proxy to the local static server.
+    "PUBLIC_SITE_HOSTNAME": "localhost",
+    "PUBLIC_SITE_PATH": "/loop-library",
+    // Voting/auth need GitHub OAuth + SESSION_SECRET; keep disabled locally.
+    "VOTING_UI_ENABLED": "false"
+  }
+}
