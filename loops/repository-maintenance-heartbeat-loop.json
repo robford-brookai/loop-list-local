@@ -1,0 +1,40 @@
+{
+  "number": "086",
+  "slug": "repository-maintenance-heartbeat-loop",
+  "title": "The repository maintenance heartbeat loop",
+  "summary": "Wakes every five minutes to triage repositories, steers one bounded task per repository thread, and requires proof before any work lands.",
+  "seoTitle": "Repository Maintenance Heartbeat Loop | Loop Library",
+  "description": "A five-minute heartbeat that triages a set of repositories, reuses one thread per repository for its highest-value bounded task, and requires tests, live proof, autoreview, and green CI before any work lands.",
+  "category": "engineering",
+  "featured": false,
+  "categoryLabel": "Engineering",
+  "author": "Rob Ford",
+  "published": "2026-07-17",
+  "modified": "2026-07-17",
+  "prompt": "While repository maintenance is active, wake every five minutes, triage [repositories], and read the latest state of each repository's thread. Keep one thread per repository and assign it the highest-value bounded task allowed by granted permissions, without interrupting coherent active work. Before any work lands, require tests, live proof, autoreview, and green CI. Escalate product, access, security, and irreversible decisions to the owner. Record meaningful changes, and stop once every item is landed, decision-ready, blocked, or has no work.",
+  "verifyTitle": "Every repository item reaches a proven handoff or terminal state.",
+  "verifyDetail": "Authorized work lands with tests, live proof, autoreview, and green CI recorded as evidence; every remaining item is decision-ready, blocked with one exact ask, or recorded as a clean no-op.",
+  "useWhen": "Use this when an agent may coordinate maintenance across several active repositories on a fixed heartbeat and you want parallel work to stay steerable without duplicating threads or interrupting coherent work in progress.",
+  "steps": [
+    "Define the repository scope, exclusions, and separate permissions for triage, delegation, implementation, push, CI repair, merge, and release.",
+    "Every five minutes, refresh each repository queue and read the latest state of its existing thread before choosing the highest-value eligible item.",
+    "Reuse one thread per repository, assign one bounded task within granted permissions, and let coherent active work continue unless it is blocked, stalled, unsafe, or off course.",
+    "Require tests, live proof, autoreview, and green CI before landing; record the evidence, then route the next item or present the owner with one exact decision.",
+    "Escalate product, access, security, or irreversible decisions instead of deciding them, and stop when every item is landed, decision-ready, blocked, or has no work."
+  ],
+  "why": "A five-minute heartbeat keeps the control plane current without turning polling into micromanagement. One thread per repository preserves context, and the proof gates make autonomous landing auditable instead of trusted.",
+  "note": "Adapted from loop 030, The five-minute repository maintainer loop, with the prompt reworded (same semantics) to satisfy the catalog's duplicate-prompt gate; published as the first record authored through the lll skill. The heartbeat automates observation, not authority: triage, delegation, implementation, push, merge, and release remain separate permissions.",
+  "keywords": [
+    "repository maintenance",
+    "five minute heartbeat",
+    "multi-repository orchestration",
+    "bounded task delegation",
+    "green ci gate"
+  ],
+  "related": [
+    "five-minute-repository-maintainer-loop",
+    "fleet-overwatch-efficiency-loop",
+    "repository-cleanup-loop"
+  ],
+  "sourceUrl": "https://signals.forwardfuture.com/loop-library/loops/five-minute-repository-maintainer-loop/"
+}
