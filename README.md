@@ -63,14 +63,14 @@ LOOP_LIBRARY_ENDPOINT=http://localhost:8787 \
 
 Copy the printed hash into `BOOTSTRAP_CATALOG_DIGEST` and the loop count into
 `BOOTSTRAP_LOOP_COUNT` in `worker/wrangler.jsonc`, then run the stack in two
-terminals:
+terminals from the repo root (the shell **must** be served from `site/`):
 
 ```bash
 # Terminal A — the Worker
-cd worker && npm run dev            # http://localhost:8787
+npm run dev            # http://localhost:8787
 
-# Terminal B — the static shell
-python3 -m http.server 4173 --directory site
+# Terminal B — the static shell (serves site/, not the repo root)
+npm run shell          # http://localhost:4173
 ```
 
 Import and activate the catalog (the importer requires the seed file be
@@ -78,10 +78,13 @@ owner-only):
 
 ```bash
 chmod 600 seed/catalog.seed.json
-cd worker
-LOOP_PUBLISH_TOKEN=local-dev-publish-token \
-LOOP_LIBRARY_ENDPOINT=http://localhost:8787 \
-  npm run loops:import -- ../seed/catalog.seed.json
+npm run import
+```
+
+Then open the app at its base path — **not** the bare root:
+
+```
+http://localhost:8787/loop-library/
 ```
 
 The Durable Object persists under `worker/.wrangler/state`, so the catalog
